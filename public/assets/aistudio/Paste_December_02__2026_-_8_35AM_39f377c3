@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Du Lịch & Ẩm Thực Hưng Yên</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #fbfdf9;
+            color: #1e293b;
+        }
+        /* Bảng màu đặc trưng Hưng Yên: Xanh lục nhãn lồng (#15803d), Vàng mật ong (#d97706), Đỏ phù sa sông Hồng (#b91c1c) */
+        .hero-pattern {
+            background-image: linear-gradient(to bottom right, rgba(20, 83, 45, 0.88), rgba(180, 83, 9, 0.78)), 
+                              url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(21, 128, 61, 0.12), 0 10px 10px -5px rgba(21, 128, 61, 0.06);
+        }
+        /* Hiệu ứng thanh cuộn mượt */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #16a34a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #15803d;
+        }
+        /* Con trỏ kéo xoay 3D */
+        .cursor-grab-3d {
+            cursor: grab;
+        }
+        .cursor-grab-3d:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- 1. THANH ĐIỀU HƯỚNG (HEADER) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-emerald-800 block leading-none">HƯNG YÊN</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-600">Nhãn Lồng & Phố Hiến</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <button onclick="quickNavigate('all')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">Tất cả điểm đến</button>
+                    <button onclick="quickNavigate('pho-hien')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">Phố Hiến</button>
+                    <button onclick="quickNavigate('van-giang')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">Văn Giang</button>
+                    <button onclick="quickNavigate('khoai-chau')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">Khoái Châu</button>
+                    <button onclick="quickNavigate('tien-lu')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">Tiên Lữ</button>
+                    <a href="#am-thuc" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">Ẩm thực</a>
+                    <a href="#quiz-section" class="ml-2 px-4 py-2 rounded-full text-sm font-bold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 shadow-sm flex items-center gap-1.5 transition">
+                        <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                        Trò chơi đố vui
+                    </a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-emerald-50">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-emerald-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="quickNavigate('all')" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">Tất cả điểm đến</button>
+            <button onclick="quickNavigate('pho-hien')" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">TP. Hưng Yên (Phố Hiến)</button>
+            <button onclick="quickNavigate('van-giang')" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">Văn Giang (Làng gốm & Đô thị xanh)</button>
+            <button onclick="quickNavigate('khoai-chau')" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">Khoái Châu (Đền Chử Đồng Tử)</button>
+            <button onclick="quickNavigate('tien-lu')" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">Tiên Lữ (Đầm Sen & Chùa cổ)</button>
+            <a href="#am-thuc" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">Góc Ẩm thực đặc sắc</a>
+            <a href="#quiz-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 mt-2 rounded-lg text-base font-bold text-center text-white bg-amber-500">Trò chơi đố vui Thổ địa</a>
+        </div>
+    </header>
+
+    <!-- 2. PHẦN GIỚI THIỆU (HERO SECTION) -->
+    <section class="hero-pattern relative text-white py-20 md:py-28 lg:py-36 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-amber-200 text-xs sm:text-sm font-semibold mb-6">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>"Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến"</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto mb-6">
+                Khám Phá Di Sản Văn Hóa & Tinh Hoa Ẩm Thực <span class="text-amber-300">Hưng Yên</span>
+            </h1>
+            <p class="text-base sm:text-lg lg:text-xl text-emerald-50/90 max-w-2xl mx-auto mb-10 font-normal leading-relaxed">
+                Hành trình ngược dòng thời gian về thương cảng Phố Hiến sầm uất, thưởng thức vị ngọt thanh nhãn lồng tiến vua và trải nghiệm không gian tham quan 3D sống động.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#kham-pha" class="w-full sm:w-auto px-8 py-4 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base shadow-xl shadow-amber-900/30 flex items-center justify-center gap-2 transition transform hover:scale-105">
+                    <span>Bắt đầu hành trình</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#quiz-section" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-base flex items-center justify-center gap-2 transition">
+                    <i data-lucide="trophy" class="w-5 h-5 text-amber-300"></i>
+                    <span>Thử tài Thổ địa</span>
+                </a>
+            </div>
+        </div>
+        <!-- Đường cong trang trí đáy Hero -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-14 preserve-3d">
+                <path d="M0 70H1440V20C1120 75 320 -25 0 40V70Z" fill="#fbfdf9"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 3. KHU VỰC KHÁM PHÁ (TƯƠNG TÁC CHÍNH) -->
+    <section id="kham-pha" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-emerald-700 font-bold text-sm uppercase tracking-wider">Bản đồ di sản & Điểm đến</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Hành Trình Qua Các Vùng Đất Hưng Yên</h2>
+            <p class="text-slate-600">Chọn từng địa phương bên dưới để lọc danh lam thắng cảnh, tìm hiểu đặc sản địa phương và trải nghiệm góc nhìn 3D tương tác.</p>
+        </div>
+
+        <!-- Bộ lọc địa phương (Filter Tabs) -->
+        <div id="filter-buttons" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
+            <button data-filter="all" onclick="filterDestinations('all')" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-emerald-700 text-white shadow-md transition">
+                Tất cả địa điểm
+            </button>
+            <button data-filter="pho-hien" onclick="filterDestinations('pho-hien')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 transition">
+                TP. Hưng Yên (Phố Hiến)
+            </button>
+            <button data-filter="van-giang" onclick="filterDestinations('van-giang')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 transition">
+                Huyện Văn Giang
+            </button>
+            <button data-filter="khoai-chau" onclick="filterDestinations('khoai-chau')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 transition">
+                Huyện Khoái Châu
+            </button>
+            <button data-filter="tien-lu" onclick="filterDestinations('tien-lu')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 transition">
+                Huyện Tiên Lữ
+            </button>
+            <button data-filter="van-lam" onclick="filterDestinations('van-lam')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 transition">
+                Huyện Văn Lâm
+            </button>
+        </div>
+
+        <!-- Lưới hiển thị các thẻ địa điểm -->
+        <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Nội dung sẽ được render tự động qua JavaScript -->
+        </div>
+    </section>
+
+    <!-- 4. GÓC ẨM THỰC ĐẶC SẮC -->
+    <section id="am-thuc" class="py-16 md:py-24 bg-gradient-to-b from-amber-50/70 via-emerald-50/40 to-amber-50/60 border-y border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-amber-700 font-bold text-sm uppercase tracking-wider">
+                        <i data-lucide="utensils" class="w-4 h-4"></i> Tinh hoa ẩm thực phố Hiến
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">Đặc Sản Nhất Định Phải Thử</h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    Bấm vào từng món ăn để khám phá hương vị, cách chế biến dân dã và địa chỉ thưởng thức chuẩn vị bản địa nhất.
+                </p>
+            </div>
+
+            <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Danh sách món ăn được render qua JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MINI-GAME "THỬ TÀI THỔ ĐỊA" (QUIZ TƯƠNG TÁC) -->
+    <section id="quiz-section" class="py-16 md:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
+            <!-- Header Quiz -->
+            <div class="bg-gradient-to-r from-emerald-800 to-emerald-700 px-6 py-8 sm:px-10 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-2">
+                        <i data-lucide="award" class="w-4 h-4"></i> MINI-GAME KIẾN THỨC
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Thử Tài Thổ Địa Hưng Yên</h2>
+                    <p class="text-emerald-100 text-sm mt-1">Trả lời 5 câu hỏi nhanh để nhận danh hiệu Đại sứ Du lịch nhí!</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/20 text-center shrink-0">
+                    <span class="block text-xs uppercase tracking-wider text-emerald-200">Điểm của bạn</span>
+                    <span id="quiz-score-badge" class="text-2xl font-extrabold text-amber-300">0 / 5</span>
+                </div>
+            </div>
+
+            <!-- Nội dung Quiz -->
+            <div id="quiz-container" class="p-6 sm:p-10">
+                <!-- Thanh tiến trình -->
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs font-semibold text-slate-500 mb-2">
+                        <span id="quiz-progress-text">Câu hỏi 1 / 5</span>
+                        <span id="quiz-percent">20%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- Câu hỏi & Đáp án -->
+                <div id="quiz-question-area">
+                    <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 mb-6 leading-snug">
+                        Đang tải câu hỏi...
+                    </h3>
+                    <div id="options-container" class="space-y-3">
+                        <!-- Các nút đáp án -->
+                    </div>
+                    <!-- Giải thích sau khi chọn -->
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-xl text-sm leading-relaxed"></div>
+                    <!-- Nút câu tiếp theo -->
+                    <div class="mt-6 flex justify-end">
+                        <button id="next-question-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm items-center gap-2 transition">
+                            <span>Câu tiếp theo</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Màn hình tổng kết -->
+                <div id="quiz-result-area" class="hidden text-center py-6">
+                    <div id="result-icon" class="w-20 h-20 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="trophy" class="w-10 h-10"></i>
+                    </div>
+                    <h3 id="result-title" class="text-2xl font-extrabold text-slate-900 mb-2">Xuất sắc!</h3>
+                    <p id="result-desc" class="text-slate-600 max-w-md mx-auto mb-6">Bạn đã hoàn thành thử thách kiến thức về vùng đất Hưng Yên.</p>
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm inline-flex items-center gap-2 shadow-md transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Chơi lại từ đầu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CHÂN TRANG (FOOTER) -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-extrabold text-lg text-white">HƯNG YÊN TRỰC TUYẾN</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Cổng thông tin tương tác giới thiệu di sản văn hóa, danh lam thắng cảnh và tinh hoa ẩm thực tỉnh Hưng Yên dành cho học sinh và du khách.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Điểm đến tiêu biểu</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#kham-pha" onclick="filterDestinations('pho-hien')" class="hover:text-amber-400 transition">Quần thể Di tích Phố Hiến</a></li>
+                        <li><a href="#kham-pha" onclick="filterDestinations('khoai-chau')" class="hover:text-amber-400 transition">Đền Đa Hòa & Dạ Trạch</a></li>
+                        <li><a href="#kham-pha" onclick="filterDestinations('van-lam')" class="hover:text-amber-400 transition">Chùa Nôm & Làng cổ Đại Đồng</a></li>
+                        <li><a href="#kham-pha" onclick="filterDestinations('van-giang')" class="hover:text-amber-400 transition">Làng hoa Xuân Quan & Ecopark</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Thông tin Dự án Học tập</h4>
+                    <div class="bg-slate-800/70 p-4 rounded-xl border border-slate-700/80 text-sm space-y-1.5">
+                        <p class="text-amber-400 font-semibold">Dự án Giáo dục Địa phương & Tin học</p>
+                        <p>Thực hiện: Nhóm Học sinh THPT tỉnh Hưng Yên</p>
+                        <p class="text-xs text-slate-400 pt-1">Thiết kế web tương tác một trang (HTML5, Tailwind CSS, Canvas 3D Panorama).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>© 2026 Dự án Học tập Khám phá Văn hóa & Du lịch Hưng Yên. Bảo lưu mọi quyền.</p>
+                <p>Màu sắc chủ đạo: Xanh Nhãn Lồng & Vàng Mật Ong Phố Hiến.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. MODAL CHI TIẾT ĐỊA ĐIỂM / MÓN ĂN & TRÌNH XEM 3D -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-emerald-100 my-auto animate-[fadeIn_0.2s_ease-out]">
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between px-6 py-4 bg-emerald-800 text-white">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">Địa danh</span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold truncate">Tiêu đề chi tiết</h3>
+                </div>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/25 text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="p-6 max-h-[82vh] overflow-y-auto space-y-6">
+                <!-- Khu vực Trình xem 3D tương tác (Chỉ hiện với địa điểm hoặc chế độ 3D) -->
+                <div id="modal-3d-wrapper" class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                            <i data-lucide="box" class="w-4 h-4"></i> Không gian tham quan 3D tương tác 360°
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAutoRotate()" id="auto-rotate-btn" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">
+                                Tự động xoay: Bật
+                            </button>
+                            <span class="text-xs text-slate-500 hidden sm:inline">Kéo chuột hoặc vuốt để xoay góc nhìn</span>
+                        </div>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-emerald-200 bg-slate-900 h-64 sm:h-80 shadow-inner">
+                        <canvas id="scene-3d-canvas" class="w-full h-full block cursor-grab-3d"></canvas>
+                        <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 pointer-events-none">
+                            <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span id="canvas-caption">Góc nhìn 360° toàn cảnh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hình ảnh minh họa món ăn (Dành cho Modal món ăn) -->
+                <div id="modal-food-img-wrapper" class="hidden">
+                    <img id="modal-food-img" src="" alt="" class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-md">
+                </div>
+
+                <!-- Nội dung văn hóa / lịch sử hoặc công thức món ăn -->
+                <div id="modal-content-body" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm sm:text-base text-slate-700">
+                    <!-- Nội dung được đổ động bằng JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC & ĐỒ HỌA 3D -->
+    <script>
+        // 1. DỮ LIỆU ĐỊA DANH HƯNG YÊN
+        const destinationsData = [
+            {
+                id: 'van-mieu-xich-dang',
+                region: 'pho-hien',
+                regionName: 'TP. Hưng Yên',
+                name: 'Văn Miếu Xích Đằng & Phố Hiến',
+                highlight: 'Biểu tượng truyền thống hiếu học vùng Sơn Nam xưa, lưu giữ 9 tấm bia tiến sĩ cổ kính.',
+                mustTryFood: 'Bún thang lươn Phố Hiến & Nhãn lồng',
+                image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80',
+                history: 'Được xây dựng từ thế kỷ XVII và trùng tu lớn năm 1839, Văn Miếu Xích Đằng là nơi tôn vinh Khổng Tử và các bậc hiền tài xứ Sơn Nam. Nơi đây từng là trung tâm văn hóa rực rỡ của thương cảng Phố Hiến sầm uất.',
+                culture: 'Hằng năm vào dịp đầu xuân, lễ hội Văn Miếu thu hút đông đảo học sinh, sinh viên về xin chữ đầu năm, dâng hương cầu đỗ đạt và thưởng thức hát ca trù truyền thống.',
+                travelTip: 'Nên ghé thăm vào buổi sáng sớm (7h30 - 9h30) để tận hưởng không khí thanh tịnh dưới tán nhãn cổ thụ, sau đó đi bộ ra hồ Bán Nguyệt thưởng thức bún thang lươn.',
+                sceneTheme: 'temple'
+            },
+            {
+                id: 'chua-nom',
+                region: 'van-lam',
+                regionName: 'Huyện Văn Lâm',
+                name: 'Chùa Nôm & Làng Cổ Đại Đồng',
+                highlight: 'Ngôi cổ tự nghìn năm tuổi với hơn 100 pho tượng đất nung kỳ vĩ và cây cầu đá 9 nhịp.',
+                mustTryFood: 'Bánh tẻ làng Chờ & Tương Bần',
+                image: 'https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=800&q=80',
+                history: 'Chùa Nôm (Linh Thông Cổ Tự) nổi tiếng với hệ thống tượng đất nung mang đậm nghệ thuật điêu khắc dân gian Việt Nam, trải qua nhiều trận đại hồng thủy nhưng vẫn nguyên vẹn kỳ lạ.',
+                culture: 'Quần thể làng Nôm còn lưu giữ cổng làng cổ kính, đình Tam Giang, giếng nước sân đình và chợ Nôm họp theo phiên truyền thống mang đậm hồn quê Bắc Bộ.',
+                travelTip: 'Trang phục lịch sự khi vào chùa. Bạn có thể kết hợp tham quan làng nghề tương Bần Yên Nhân cách đó chỉ khoảng 10km.',
+                sceneTheme: 'pagoda'
+            },
+            {
+                id: 'den-da-hoa',
+                region: 'khoai-chau',
+                regionName: 'Huyện Khoái Châu',
+                name: 'Đền Đa Hòa - Dạ Trạch',
+                highlight: 'Di tích gắn liền với truyền thuyết tình yêu bất tử của Chử Đồng Tử và công chúa Tiên Dung.',
+                mustTryFood: 'Gà Đông Tảo tiến vua',
+                image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80',
+                history: 'Nằm bên bờ sông Hồng trù phú, đền Đa Hòa được xây dựng theo kiến trúc "nội công ngoại quốc" với 18 nóc nhà tượng trưng cho 18 đời Hùng Vương.',
+                culture: 'Lễ hội Chử Đồng Tử - Tiên Dung diễn ra vào tháng 2 Âm lịch hằng năm là một trong 16 lễ hội lớn nhất cả nước, nổi bật với nghi lễ rước nước trên sông Hồng.',
+                travelTip: 'Từ đền Đa Hòa, bạn chỉ mất vài phút di chuyển sang xã Đông Tảo để tận mắt chiêm ngưỡng giống gà chân to quý hiếm.',
+                sceneTheme: 'river'
+            },
+            {
+                id: 'lang-hoa-xuan-quan',
+                region: 'van-giang',
+                regionName: 'Huyện Văn Giang',
+                name: 'Làng Hoa Xuân Quan & Đô Thị Xanh',
+                highlight: 'Thủ phủ hoa cây cảnh lớn nhất miền Bắc hòa quyện cùng không gian sinh thái hiện đại.',
+                mustTryFood: 'Bánh cuốn Phú Thị & Nem chua',
+                image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+                history: 'Từ vùng đất bãi bồi ven sông Hồng, người dân Xuân Quan đã biến nơi đây thành vựa hoa nghệ thuật cung cấp cho khắp các tỉnh thành mỗi dịp lễ Tết.',
+                culture: 'Sự giao thoa độc đáo giữa nét cần cù của làng nghề truyền thống và không gian công viên hồ Thiên Nga xanh mát dành cho các buổi dã ngoại cuối tuần của học sinh.',
+                travelTip: 'Thời điểm đẹp nhất để check-in là từ tháng 11 đến tháng 2 dương lịch khi hàng trăm loài hoa khoe sắc rực rỡ.',
+                sceneTheme: 'garden'
+            },
+            {
+                id: 'dam-sen-tien-lu',
+                region: 'tien-lu',
+                regionName: 'Huyện Tiên Lữ',
+                name: 'Đền Trần & Đầm Sen Hải Triều',
+                highlight: 'Không gian sinh thái bát ngát hương sen cùng di tích thờ Hưng Đạo Đại Vương Trần Quốc Tuấn.',
+                mustTryFood: 'Chè hạt sen long nhãn Hưng Yên',
+                image: 'https://images.unsplash.com/photo-1509023464722-18d996393ca8?auto=format&fit=crop&w=800&q=80',
+                history: 'Tiên Lữ là vùng đất cổ giàu truyền thống cách mạng và văn hiến, lưu giữ nhiều ngôi đình, đền thờ các danh tướng thời Trần với kiến trúc gỗ chạm khắc tinh xảo.',
+                culture: 'Vào mùa hè, đầm sen nở rộ tạo nên khung cảnh thanh bình, là nơi cung cấp nguồn hạt sen bở bùi kết hợp cùng nhãn lồng tạo nên món chè trứ danh.',
+                travelTip: 'Nên đi vào sáng sớm mùa hè (tháng 5 - tháng 7) để ngắm sen nở đẹp nhất và thưởng thức trà ướp sen tươi.',
+                sceneTheme: 'lotus'
+            },
+            {
+                id: 'ho-ban-nguyet',
+                region: 'pho-hien',
+                regionName: 'TP. Hưng Yên',
+                name: 'Hồ Bán Nguyệt & Đền Mẫu',
+                highlight: 'Trái tim cảnh quan của thành phố Hưng Yên với cây đa cổ thụ hàng trăm năm tuổi.',
+                mustTryFood: 'Chả gà Tiểu Quan & Bánh dày làng Gàu',
+                image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80',
+                history: 'Hồ Bán Nguyệt có hình vầng trăng khuyết nằm ngay trước Đền Mẫu – ngôi đền linh thiêng thờ Dương Quý Phi từ thế kỷ XIII.',
+                culture: 'Khu vực quanh hồ là không gian sinh hoạt văn hóa cộng đồng sôi động về đêm với ánh đèn lung linh soi bóng xuống mặt nước.',
+                travelTip: 'Buổi tối dạo quanh bờ hồ rất mát mẻ, có nhiều quán ăn vặt đặc sản địa phương giá cả phải chăng phù hợp với học sinh.',
+                sceneTheme: 'lake'
+            }
+        ];
+
+        // 2. DỮ LIỆU ẨM THỰC ĐẶC SẮC
+        const foodsData = [
+            {
+                id: 'nhan-long',
+                name: 'Nhãn Lồng Hưng Yên',
+                tag: 'Đặc sản Tiến Vua',
+                shortDesc: 'Cùi dày, giòn sần sật, ráo nước và ngọt thơm như mật ong.',
+                image: 'https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=800&q=80',
+                taste: 'Vị ngọt thanh khiết không gắt, lớp cùi trắng ngà dày dặn ôm lấy hạt nhỏ màu đen nhánh, khi ăn cảm nhận rõ độ giòn tan và hương thơm dịu nhẹ.',
+                recipe: 'Cách làm Chè Sen Nhãn Lồng đơn giản: Ninh mềm 100g hạt sen tươi với đường phèn. Nhãn lồng bóc vỏ, dùng dao nhọn khéo léo tách bỏ hạt giữ nguyên cùi, nhồi hạt sen vào giữa rồi thả vào nước sen đun sôi nhẹ 2 phút.',
+                howToEat: 'Thưởng thức tươi ngay khi vừa hái vào tháng 7 - 8 Âm lịch, hoặc ướp lạnh cùng chè hạt sen vào những ngày nắng nóng.',
+                location: 'Vườn nhãn cổ Hồng Châu, Tân Hưng (TP. Hưng Yên) và vùng bãi sông Hồng huyện Khoái Châu.'
+            },
+            {
+                id: 'bun-thang-luon',
+                name: 'Bún Thang Lươn Phố Hiến',
+                tag: 'Tinh hoa ẩm thực',
+                shortDesc: 'Sự kết hợp hài hòa giữa lươn đồng giòn rụm, trứng tráng mỏng, giò lụa và nước dùng cua.',
+                image: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=800&q=80',
+                taste: 'Nước dùng ngọt thanh tự nhiên từ xương ống, cua đồng và sá sùng, quyện với vị béo bùi của lươn xào nghệ và chút cay nồng của mắm tôm, rau răm.',
+                recipe: 'Lươn đồng làm sạch, lọc xương, ướp nghệ gừng rồi rán giòn hoặc xào săn. Bún rối chần nóng, xếp lên trên lươn, trứng rán thái chỉ, giò lụa, thịt ba chỉ luộc rồi chan nước dùng sôi sùng sục.',
+                howToEat: 'Ăn nóng vào buổi sáng, thêm một chút tinh dầu cà cuống (nếu có), chanh tươi và ớt chưng để dậy trọn hương vị.',
+                location: 'Khu vực đường Điện Biên, Trưng Trắc và quanh Hồ Bán Nguyệt (TP. Hưng Yên).'
+            },
+            {
+                id: 'ga-dong-tao',
+                name: 'Gà Đông Tảo',
+                tag: 'Sản vật quý hiếm',
+                shortDesc: 'Giống gà tiến vua nổi tiếng với đôi chân to xù xì, thịt chắc ngọt đậm đà.',
+                image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80',
+                taste: 'Thịt gà đỏ hồng tự nhiên, thớ thịt săn chắc nhưng không dai, da giòn sần sật và hoàn toàn không có mỡ thừa.',
+                recipe: 'Món Gà Đông Tảo hấp sả gừng: Làm sạch gà, xát muối gừng cho thơm, lót sả đập dập và lá chanh dưới đáy nồi, hấp cách thủy khoảng 40-45 phút để giữ trọn độ ngọt.',
+                howToEat: 'Chấm cùng muối tiêu chanh lá chanh thái chỉ. Phần chân gà hầm thuốc bắc hoặc làm gỏi bóp thấu cực kỳ bổ dưỡng.',
+                location: 'Xã Đông Tảo, huyện Khoái Châu, tỉnh Hưng Yên.'
+            },
+            {
+                id: 'tuong-ban',
+                name: 'Tương Bần Yên Nhân',
+                tag: 'Gia vị truyền thống',
+                shortDesc: 'Thứ nước chấm vàng sóng sánh được ủ từ gạo nếp cái hoa vàng, đỗ tương và muối sạch.',
+                image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+                taste: 'Vị ngọt hậu của gạo nếp lên men tự nhiên, bùi béo của đỗ tương rang và mặn mà vừa phải, hương thơm nồng ấm đặc trưng.',
+                recipe: 'Gạo nếp đồ xôi ủ mốc vàng tươi; đỗ tương rang chín vàng, xay vỡ và ngâm nước muối 7 ngày; sau đó trộn đều hai nguyên liệu, phơi nắng ngoài chum sành từ 1-2 tháng.',
+                howToEat: 'Dùng làm nước chấm rau muống luộc, cà pháo, thịt bê thui hoặc dùng để kho cá trắm, cá chép rất đậm đà.',
+                location: 'Phường Bần Yên Nhân, thị xã Mỹ Hào, tỉnh Hưng Yên.'
+            }
+        ];
+
+        // 3. DỮ LIỆU MINI-GAME QUIZ (5 CÂU HỎI)
+        const quizQuestions = [
+            {
+                question: "Câu 1: Câu ca dao nổi tiếng nào nhắc đến sự phồn hoa của Hưng Yên xưa?",
+                options: [
+                    "Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến",
+                    "Nhất Thanh, nhì Nghệ, tam Thăng Long",
+                    "Đường về xứ Nghệ quanh quanh",
+                    "Gió đưa cành trúc la đà"
+                ],
+                correct: 0,
+                explanation: "Chính xác! Thế kỷ XVII, Phố Hiến là thương cảng quốc tế sầm uất chỉ đứng sau kinh thành Thăng Long (Kinh Kỳ)."
+            },
+            {
+                question: "Câu 2: Loại trái cây đặc sản nào của Hưng Yên từng được dùng để tiến vua?",
+                options: [
+                    "Vải thiều Lục Ngạn",
+                    "Nhãn lồng Hưng Yên",
+                    "Bưởi Diễn",
+                    "Na Chi Lăng"
+                ],
+                correct: 1,
+                explanation: "Chuẩn luôn! Nhãn lồng Hưng Yên nổi tiếng với cùi dày, giòn, ráo nước và ngọt thơm như mật ong."
+            },
+            {
+                question: "Câu 3: Đền Đa Hòa và Đền Dạ Trạch (Khoái Châu) gắn liền với truyền thuyết nào?",
+                options: [
+                    "Sơn Tinh - Thủy Tinh",
+                    "Thánh Gióng đánh giặc Ân",
+                    "Chử Đồng Tử và Công chúa Tiên Dung",
+                    "Sự tích Trầu Cau"
+                ],
+                correct: 2,
+                explanation: "Tuyệt vời! Đây là di tích thờ Đức Thánh Chử Đồng Tử – một trong 'Tứ bất tử' của tín ngưỡng dân gian Việt Nam."
+            },
+            {
+                question: "Câu 4: Ngôi chùa cổ nào ở huyện Văn Lâm nổi tiếng với hơn 100 pho tượng đất nung kỳ vĩ?",
+                options: [
+                    "Chùa Hương",
+                    "Chùa Bái Đính",
+                    "Chùa Nôm",
+                    "Chùa Một Cột"
+                ],
+                correct: 2,
+                explanation: "Đúng rồi! Chùa Nôm (Linh Thông Cổ Tự) sở hữu quần thể tượng đất nung nghệ thuật độc nhất vô nhị."
+            },
+            {
+                question: "Câu 5: Giống gà quý hiếm nào có xuất xứ tại huyện Khoái Châu, tỉnh Hưng Yên?",
+                options: [
+                    "Gà Hồ",
+                    "Gà Đông Tảo",
+                    "Gà Ri",
+                    "Gà Mía"
+                ],
+                correct: 1,
+                explanation: "Xuất sắc! Gà Đông Tảo với đôi chân to khỏe đặc trưng là đặc sản trứ danh của huyện Khoái Châu."
+            }
+        ];
+
+        // 4. RENDER DANH SÁCH ĐỊA ĐIỂM
+        function renderDestinations(filter = 'all') {
+            const grid = document.getElementById('destinations-grid');
+            const filtered = filter === 'all' 
+                ? destinationsData 
+                : destinationsData.filter(item => item.region === filter);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-md card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden group">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 left-3 bg-emerald-800/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+                                <span>${item.regionName}</span>
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <i data-lucide="box" class="w-3.5 h-3.5"></i> Có góc nhìn 3D
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">${item.name}</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">${item.highlight}</p>
+                            <div class="bg-amber-50 border border-amber-100 rounded-xl p-3 flex items-start gap-2.5">
+                                <i data-lucide="utensils-crossed" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                <div class="text-xs">
+                                    <span class="font-bold text-amber-900 block">Nhất định phải thử:</span>
+                                    <span class="text-amber-800">${item.mustTryFood}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openPlaceModal('${item.id}')" class="w-full py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <span>Xem chi tiết & Tham quan 3D</span>
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Lọc địa điểm không tải lại trang
+        function filterDestinations(region) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === region) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-emerald-700 text-white shadow-md transition';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 transition';
+                }
+            });
+            renderDestinations(region);
+        }
+
+        // Điều hướng nhanh từ Header
+        function quickNavigate(region) {
+            filterDestinations(region);
+            document.getElementById('kham-pha').scrollIntoView({ behavior: 'smooth' });
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // 5. RENDER GÓC ẨM THỰC
+        function renderFoods() {
+            const foodGrid = document.getElementById('food-grid');
+            foodGrid.innerHTML = foodsData.map(food => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-amber-100 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="${food.image}" alt="${food.name}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-full shadow">
+                                ${food.tag}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5">${food.name}</h3>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-3">${food.shortDesc}</p>
+                            <div class="text-xs text-emerald-700 font-medium flex items-start gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span class="line-clamp-2">${food.location}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openFoodModal('${food.id}')" class="w-full py-2.5 px-3 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-500 text-amber-900 hover:text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                            <span>Cách làm & Thưởng thức</span>
+                            <i data-lucide="chef-hat" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // 6. HỆ THỐNG MODAL CHI TIẾT & TRÌNH XEM 3D PANORAMA CANVAS
+        let animFrameId = null;
+        let yawAngle = 0;
+        let isDragging = false;
+        let lastMouseX = 0;
+        let autoRotate = true;
+        let currentSceneTheme = 'temple';
+
+        function openPlaceModal(id) {
+            const place = destinationsData.find(p => p.id === id);
+            if (!place) return;
+
+            document.getElementById('modal-badge').textContent = place.regionName;
+            document.getElementById('modal-badge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950';
+            document.getElementById('modal-title').textContent = place.name;
+
+            document.getElementById('modal-3d-wrapper').classList.remove('hidden');
+            document.getElementById('modal-food-img-wrapper').classList.add('hidden');
+            document.getElementById('canvas-caption').textContent = `Mô phỏng 3D 360° không gian: ${place.name}`;
+
+            document.getElementById('modal-content-body').innerHTML = `
+                <div class="bg-emerald-50/70 p-5 rounded-2xl border border-emerald-100 space-y-2">
+                    <h4 class="font-bold text-emerald-900 flex items-center gap-2">
+                        <i data-lucide="landmark" class="w-4 h-4 text-emerald-700"></i> Giá trị Lịch sử & Kiến trúc
+                    </h4>
+                    <p class="text-slate-700 text-sm leading-relaxed">${place.history}</p>
+                </div>
+                <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-100 space-y-2">
+                    <h4 class="font-bold text-amber-900 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i> Nét đẹp Văn hóa & Lễ hội
+                    </h4>
+                    <p class="text-slate-700 text-sm leading-relaxed">${place.culture}</p>
+                </div>
+                <div class="md:col-span-2 bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i> Mẹo du lịch & Trải nghiệm
+                        </h4>
+                        <p class="text-slate-600 text-sm">${place.travelTip}</p>
+                    </div>
+                    <div class="shrink-0 bg-white px-4 py-2.5 rounded-xl border border-emerald-200 text-xs">
+                        <span class="text-slate-500 block">Đặc sản gợi ý:</span>
+                        <span class="font-bold text-emerald-800">${place.mustTryFood}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+
+            // Khởi chạy cảnh 3D tương tác
+            currentSceneTheme = place.sceneTheme;
+            start3DScene();
+        }
+
+        function openFoodModal(id) {
+            const food = foodsData.find(f => f.id === id);
+            if (!food) return;
+
+            document.getElementById('modal-badge').textContent = food.tag;
+            document.getElementById('modal-badge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-emerald-900';
+            document.getElementById('modal-title').textContent = food.name;
+
+            document.getElementById('modal-3d-wrapper').classList.add('hidden');
+            stop3DScene();
+
+            const imgWrapper = document.getElementById('modal-food-img-wrapper');
+            imgWrapper.classList.remove('hidden');
+            document.getElementById('modal-food-img').src = food.image;
+
+            document.getElementById('modal-content-body').innerHTML = `
+                <div class="bg-amber-50/80 p-5 rounded-2xl border border-amber-100 space-y-2">
+                    <h4 class="font-bold text-amber-900 flex items-center gap-2">
+                        <i data-lucide="flame" class="w-4 h-4 text-amber-600"></i> Hương vị đặc trưng
+                    </h4>
+                    <p class="text-slate-700 text-sm leading-relaxed">${food.taste}</p>
+                </div>
+                <div class="bg-emerald-50/80 p-5 rounded-2xl border border-emerald-100 space-y-2">
+                    <h4 class="font-bold text-emerald-900 flex items-center gap-2">
+                        <i data-lucide="chef-hat" class="w-4 h-4 text-emerald-700"></i> Cách làm đơn giản tại nhà
+                    </h4>
+                    <p class="text-slate-700 text-sm leading-relaxed">${food.recipe}</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="utensils" class="w-4 h-4 text-emerald-600"></i> Cách thưởng thức chuẩn vị
+                    </h4>
+                    <p class="text-slate-600 text-sm">${food.howToEat}</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-red-600"></i> Địa chỉ thưởng thức tại Hưng Yên
+                    </h4>
+                    <p class="text-slate-600 text-sm">${food.location}</p>
+                </div>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            stop3DScene();
+        }
+
+        // Đóng modal khi bấm ra ngoài vùng trắng
+        document.getElementById('detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // 7. ENGINE ĐỒ HỌA 3D PANORAMA THUẦN CANVAS (KHÔNG CẦN THƯ VIỆN NGOÀI)
+        function toggleAutoRotate() {
+            autoRotate = !autoRotate;
+            document.getElementById('auto-rotate-btn').textContent = `Tự động xoay: ${autoRotate ? 'Bật' : 'Tắt'}`;
+        }
+
+        function start3DScene() {
+            stop3DScene();
+            const canvas = document.getElementById('scene-3d-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+            resizeCanvas();
+
+            // Sự kiện kéo chuột / chạm cảm ứng để xoay 360 độ
+            canvas.onmousedown = (e) => { isDragging = true; lastMouseX = e.clientX; };
+            window.onmouseup = () => { isDragging = false; };
+            window.onmousemove = (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - lastMouseX;
+                yawAngle += dx * 0.006;
+                lastMouseX = e.clientX;
+            };
+
+            canvas.ontouchstart = (e) => { isDragging = true; lastMouseX = e.touches[0].clientX; };
+            canvas.ontouchend = () => { isDragging = false; };
+            canvas.ontouchmove = (e) => {
+                if (!isDragging) return;
+                const dx = e.touches[0].clientX - lastMouseX;
+                yawAngle += dx * 0.008;
+                lastMouseX = e.touches[0].clientX;
+            };
+
+            function renderLoop() {
+                const w = canvas.width;
+                const h = canvas.height;
+                const horizon = h * 0.54;
+
+                if (autoRotate && !isDragging) {
+                    yawAngle += 0.004;
+                }
+
+                // 1. Bầu trời gradient theo chủ đề
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+                if (currentSceneTheme === 'lake' || currentSceneTheme === 'river') {
+                    skyGrad.addColorStop(0, '#0f172a');
+                    skyGrad.addColorStop(0.6, '#b45309');
+                    skyGrad.addColorStop(1, '#fcd34d');
+                } else {
+                    skyGrad.addColorStop(0, '#0284c7');
+                    skyGrad.addColorStop(0.7, '#7dd3fc');
+                    skyGrad.addColorStop(1, '#fef3c7');
+                }
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, horizon);
+
+                // Mặt trời / Vầng trăng xoay theo góc nhìn
+                const sunX = ((yawAngle * 350) % (w + 400) + (w + 400)) % (w + 400) - 200;
+                ctx.beginPath();
+                ctx.arc(sunX, horizon * 0.35, 28, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
+                ctx.fill();
+
+                // 2. Mặt đất / Mặt hồ phối cảnh 3D
+                const groundGrad = ctx.createLinearGradient(0, horizon, 0, h);
+                if (currentSceneTheme === 'lake' || currentSceneTheme === 'river' || currentSceneTheme === 'lotus') {
+                    groundGrad.addColorStop(0, '#0369a1');
+                    groundGrad.addColorStop(1, '#064e3b');
+                } else {
+                    groundGrad.addColorStop(0, '#15803d');
+                    groundGrad.addColorStop(1, '#14532d');
+                }
+                ctx.fillStyle = groundGrad;
+                ctx.fillRect(0, horizon, w, h - horizon);
+
+                // Lưới phối cảnh 3D tạo chiều sâu không gian
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+                ctx.lineWidth = 1;
+                for (let i = -8; i <= 8; i++) {
+                    const offset = ((yawAngle * 220) % 120);
+                    ctx.beginPath();
+                    ctx.moveTo(w / 2 + i * 40 - offset * 0.3, horizon);
+                    ctx.lineTo(w / 2 + i * 190 - offset * 1.5, h);
+                    ctx.stroke();
+                }
+
+                // 3. Vẽ các công trình kiến trúc & cảnh quan 3D xoay vòng 360 độ
+                const totalObjects = 12;
+                const span = Math.PI * 2;
+                for (let i = 0; i < totalObjects; i++) {
+                    let objAngle = (i / totalObjects) * span + yawAngle;
+                    // Chuẩn hóa góc về [-PI, PI]
+                    objAngle = Math.atan2(Math.sin(objAngle), Math.cos(objAngle));
+
+                    // Chỉ vẽ những vật thể nằm trong trường nhìn camera
+                    if (Math.abs(objAngle) < 1.35) {
+                        const screenX = w / 2 + Math.tan(objAngle) * (w * 0.42);
+                        const scale = Math.cos(objAngle) * 0.95 + 0.25;
+
+                        if (i % 3 === 0) {
+                            // Vẽ Mái đình / Chùa cổ kính đặc trưng Hưng Yên
+                            drawPagoda3D(ctx, screenX, horizon + 12 * scale, scale);
+                        } else if (i % 3 === 1) {
+                            // Vẽ Cây nhãn lồng cổ thụ tán rộng
+                            drawLonganTree3D(ctx, screenX, horizon + 14 * scale, scale);
+                        } else {
+                            // Vẽ Đèn lồng Phố Hiến / Cột đá di tích
+                            drawLanternPillar3D(ctx, screenX, horizon + 15 * scale, scale);
+                        }
+                    }
+                }
+
+                // Hoa sen nếu là chủ đề Đầm sen
+                if (currentSceneTheme === 'lotus') {
+                    for (let j = 0; j < 10; j++) {
+                        let lx = ((j * 160 + yawAngle * 420) % (w + 100) + (w + 100)) % (w + 100) - 50;
+                        let ly = horizon + 35 + (j % 4) * 26;
+                        ctx.fillStyle = '#16a34a';
+                        ctx.beginPath();
+                        ctx.ellipse(lx, ly, 22, 7, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = '#f472b6';
+                        ctx.beginPath();
+                        ctx.arc(lx, ly - 4, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                animFrameId = requestAnimationFrame(renderLoop);
+            }
+
+            renderLoop();
+        }
+
+        function drawPagoda3D(ctx, x, y, s) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(s, s);
+            // Thân đền gỗ đỏ
+            ctx.fillStyle = '#7f1d1d';
+            ctx.fillRect(-45, -45, 90, 45);
+            // Cửa vòm
+            ctx.fillStyle = '#fef3c7';
+            ctx.fillRect(-14, -30, 28, 30);
+            // Mái ngói cong 2 tầng
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.moveTo(-62, -45);
+            ctx.quadraticCurveTo(0, -65, 62, -45);
+            ctx.lineTo(42, -68);
+            ctx.lineTo(-42, -68);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(-48, -68);
+            ctx.quadraticCurveTo(0, -85, 48, -68);
+            ctx.lineTo(0, -92);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawLonganTree3D(ctx, x, y, s) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(s, s);
+            // Thân cây
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(-7, -42, 14, 42);
+            // Tán lá xanh nhãn lồng
+            ctx.fillStyle = '#166534';
+            ctx.beginPath();
+            ctx.arc(0, -55, 34, 0, Math.PI * 2);
+            ctx.arc(-22, -46, 24, 0, Math.PI * 2);
+            ctx.arc(22, -46, 24, 0, Math.PI * 2);
+            ctx.fill();
+            // Chùm nhãn vàng
+            ctx.fillStyle = '#f59e0b';
+            [-15, 0, 16].forEach(dx => {
+                ctx.beginPath();
+                ctx.arc(dx, -40, 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+        }
+
+        function drawLanternPillar3D(ctx, x, y, s) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(s, s);
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(-3, -45, 6, 45);
+            // Đèn lồng đỏ Phố Hiến
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.ellipse(0, -45, 9, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(-5, -57, 10, 3);
+            ctx.fillRect(-5, -34, 10, 3);
+            ctx.restore();
+        }
+
+        function stop3DScene() {
+            if (animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+        }
+
+        // 8. XỬ LÝ MINI-GAME QUIZ
+        let currentQuestionIdx = 0;
+        let quizScore = 0;
+        let answeredCurrent = false;
+
+        function loadQuizQuestion() {
+            answeredCurrent = false;
+            const q = quizQuestions[currentQuestionIdx];
+            const total = quizQuestions.length;
+
+            document.getElementById('quiz-progress-text').textContent = `Câu hỏi ${currentQuestionIdx + 1} / ${total}`;
+            const percent = Math.round(((currentQuestionIdx + 1) / total) * 100);
+            document.getElementById('quiz-percent').textContent = `${percent}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('question-text').textContent = q.question;
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.add('hidden');
+            document.getElementById('next-question-btn').classList.add('hidden');
+            document.getElementById('next-question-btn').classList.remove('inline-flex');
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" id="opt-btn-${idx}" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 font-medium text-slate-800 transition flex items-center justify-between gap-3">
+                    <span><strong class="text-emerald-700 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                    <span class="status-icon"></span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = quizQuestions[currentQuestionIdx];
+            const isCorrect = selectedIdx === q.correct;
+
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quiz-score-badge').textContent = `${quizScore} / ${quizQuestions.length}`;
+            }
+
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 font-bold text-emerald-900 flex items-center justify-between gap-3';
+                    btn.querySelector('.status-icon').innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-50 font-medium text-red-900 flex items-center justify-between gap-3';
+                    btn.querySelector('.status-icon').innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-red-600"></i>';
+                } else {
+                    btn.className = 'w-full text-left p-4 rounded-xl border border-slate-200 opacity-60 text-slate-600 flex items-center justify-between gap-3';
+                }
+            });
+
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.className = isCorrect 
+                ? 'mt-6 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100/80 text-emerald-900 border border-emerald-200'
+                : 'mt-6 p-4 rounded-xl text-sm leading-relaxed bg-amber-100/80 text-amber-950 border border-amber-200';
+            feedbackEl.innerHTML = `<strong>${isCorrect ? 'Chúc mừng!' : 'Chưa chính xác!'}</strong> ${q.explanation}`;
+
+            const nextBtn = document.getElementById('next-question-btn');
+            nextBtn.querySelector('span').textContent = currentQuestionIdx < quizQuestions.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả';
+            nextBtn.classList.remove('hidden');
+            nextBtn.classList.add('inline-flex');
+            lucide.createIcons();
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizQuestions.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-area').classList.add('hidden');
+            const resultArea = document.getElementById('quiz-result-area');
+            resultArea.classList.remove('hidden');
+
+            const titleEl = document.getElementById('result-title');
+            const descEl = document.getElementById('result-desc');
+
+            if (quizScore === 5) {
+                titleEl.textContent = 'Tuyệt đối 5/5 – Đại Sứ Thổ Địa Hưng Yên!';
+                descEl.textContent = 'Bạn am hiểu sâu sắc về lịch sử Phố Hiến và đặc sản quê nhãn. Xứng đáng là hướng dẫn viên du lịch tài ba!';
+            } else if (quizScore >= 3) {
+                titleEl.textContent = `Rất tốt! Bạn đạt ${quizScore}/5 điểm`;
+                descEl.textContent = 'Bạn đã nắm được những nét đặc sắc nhất của du lịch và ẩm thực Hưng Yên. Hãy khám phá thêm các thẻ địa điểm phía trên nhé!';
+            } else {
+                titleEl.textContent = `Bạn đạt ${quizScore}/5 điểm`;
+                descEl.textContent = 'Đừng lo! Hãy lướt lên phần Khám phá và Góc Ẩm thực để tìm hiểu thêm về vùng đất Phố Hiến rồi thử lại nhé!';
+            }
+            lucide.createIcons();
+        }
+
+        function restartQuiz() {
+            currentQuestionIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-score-badge').textContent = `0 / ${quizQuestions.length}`;
+            document.getElementById('quiz-result-area').classList.add('hidden');
+            document.getElementById('quiz-question-area').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // Toggle Menu Mobile
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Khởi tạo toàn bộ trang khi tải xong
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDestinations('all');
+            renderFoods();
+            loadQuizQuestion();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
